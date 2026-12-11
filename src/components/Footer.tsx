@@ -1,56 +1,28 @@
 import { Github, Linkedin, Mail } from 'lucide-react'
-import { Button } from '@/components/ui/button'
-import dayjs from 'dayjs'
+
+const links = [
+    { href: 'mailto:anthonyhungnguyen276@gmail.com', label: 'Email', Icon: Mail },
+    { href: 'https://github.com/anthonyhungnguyen', label: 'GitHub', Icon: Github },
+    { href: 'https://www.linkedin.com/in/anthonynguyen276/', label: 'LinkedIn', Icon: Linkedin },
+]
 
 function Footer() {
     return (
-        <footer className='max-w-4xl w-full p-8 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-zinc-800'>
-            <div className='text-sm text-zinc-400'>
-                © {dayjs().year()} Phuc Hung Nguyen. All rights reserved.
-            </div>
+        <footer className='mt-16 flex items-center justify-between border-t border-zinc-800 py-8 text-sm text-zinc-500'>
+            <span>© {new Date().getFullYear()} Phuc Hung Nguyen</span>
             <div className='flex gap-4'>
-                <Button
-                    variant='ghost'
-                    size='icon'
-                    className='text-zinc-400 hover:text-white rounded-full'
-                    asChild
-                >
+                {links.map(({ href, label, Icon }) => (
                     <a
-                        href='mailto:anthonyhungnguyen276@gmail.com'
+                        key={label}
+                        href={href}
+                        aria-label={label}
                         target='_blank'
                         rel='noopener noreferrer'
+                        className='text-zinc-400 transition-colors hover:text-white'
                     >
-                        <Mail className='h-5 w-5' />
+                        <Icon className='h-5 w-5' />
                     </a>
-                </Button>
-                <Button
-                    variant='ghost'
-                    size='icon'
-                    className='text-zinc-400 hover:text-white rounded-full'
-                    asChild
-                >
-                    <a
-                        href='https://github.com/anthonyhungnguyen'
-                        target='_blank'
-                        rel='noopener noreferrer'
-                    >
-                        <Github className='h-5 w-5' />
-                    </a>
-                </Button>
-                <Button
-                    variant='ghost'
-                    size='icon'
-                    className='text-zinc-400 hover:text-white rounded-full'
-                    asChild
-                >
-                    <a
-                        href='https://www.linkedin.com/in/anthonynguyen276/'
-                        target='_blank'
-                        rel='noopener noreferrer'
-                    >
-                        <Linkedin className='h-5 w-5' />
-                    </a>
-                </Button>
+                ))}
             </div>
         </footer>
     )
