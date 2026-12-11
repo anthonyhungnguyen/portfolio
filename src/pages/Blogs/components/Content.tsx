@@ -10,7 +10,7 @@ import { dark } from 'react-syntax-highlighter/dist/esm/styles/prism'
 function Content({ blogData }: { blogData: BlogType }) {
     const [markdown, setMarkdown] = useState('')
     useEffect(() => {
-        axios.get(`/blogs/${blogData.name}.md`).then((response) => {
+        axios.get(`${import.meta.env.BASE_URL}blogs/${blogData.name}.md`).then((response) => {
             setMarkdown(response.data)
         })
     }, [blogData.name])
