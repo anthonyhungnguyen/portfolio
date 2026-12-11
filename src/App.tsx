@@ -10,7 +10,7 @@ import Content from './pages/Blogs/components/Content'
 
 function App() {
     return (
-        <BrowserRouter>
+        <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
             <MouseEffect />
             <div className='container mx-auto flex justify-center gap-8 pt-8 min-h-[70vh] flex-col items-center'>
                 <Navigation />

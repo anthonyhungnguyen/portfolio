@@ -18,7 +18,7 @@ function Navigation() {
             <div className='flex items-center gap-4'>
                 <Avatar className='h-12 w-12 border border-zinc-800'>
                     <AvatarImage
-                        src='/images/avatar.jpg'
+                        src={`${import.meta.env.BASE_URL}images/avatar.jpg`}
                         alt='Profile'
                         className='object-cover object-center'
                     />
