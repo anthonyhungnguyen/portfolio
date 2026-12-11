@@ -1,31 +1,18 @@
 import { skillData } from '@/data/about'
+import Section from './Section'
 
 function Skills() {
     return (
-        <div className='max-w-4xl w-full p-8 rounded-xl backdrop-blur-sm border-zinc-800'>
-            <h1 className='text-4xl font-bold mb-8 text-white text-left bg-gradient-to-r from-white to-zinc-500 bg-clip-text text-transparent'>
-                Skills
-            </h1>
-            <div className='grid grid-cols-1 md:grid-cols-2 gap-8'>
+        <Section title='Skills'>
+            <dl className='grid gap-x-6 gap-y-3 text-sm sm:grid-cols-4'>
                 {Object.entries(skillData).map(([category, items]) => (
-                    <div key={category}>
-                        <h2 className='text-xl font-bold text-white mb-4'>
-                            {category}
-                        </h2>
-                        <div className='flex flex-wrap gap-2'>
-                            {items.map((skill) => (
-                                <span
-                                    key={skill}
-                                    className='px-3 py-1 bg-zinc-800/50 text-zinc-400 text-sm rounded-full border border-zinc-700/50 hover:border-zinc-600 transition-colors'
-                                >
-                                    {skill}
-                                </span>
-                            ))}
-                        </div>
+                    <div key={category} className='contents'>
+                        <dt className='text-zinc-500'>{category}</dt>
+                        <dd className='text-zinc-300 sm:col-span-3'>{items.join(', ')}</dd>
                     </div>
                 ))}
-            </div>
-        </div>
+            </dl>
+        </Section>
     )
 }
 

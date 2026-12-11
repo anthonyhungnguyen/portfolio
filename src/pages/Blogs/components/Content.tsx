@@ -16,7 +16,7 @@ function Content({ blogData }: { blogData: BlogType }) {
     }, [blogData.name])
 
     return (
-        <div className='w-full max-w-4xl overflow-x-auto mx-auto p-8 flex flex-col items-center'>
+        <div className='w-full overflow-x-auto'>
             <Markdown
                 className='prose prose-invert w-full max-w-none flex flex-col'
                 remarkPlugins={[[remarkGfm], [remarkToc]]}

@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 
 function Blogs() {
     return (
-        <div className='flex flex-col min-h-[70vh] p-8 gap-4'>
+        <div className='flex flex-col gap-3'>
             {blogData
                 .sort((blogA, blogB) => (blogA.date > blogB.date ? -1 : 1))
                 .map((blog, index) => (
